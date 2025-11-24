@@ -1,0 +1,638 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* Animaciones de monedas */
+#coinAnimationContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.coin {
+    position: absolute;
+    font-size: 2em;
+    animation: coinFall 2s ease-out forwards;
+}
+
+@keyframes coinFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(500px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.money-burst {
+    position: absolute;
+    font-size: 3em;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 20px #ffd700, 0 0 40px #ffd700;
+    animation: moneyBurst 1.5s ease-out forwards;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+@keyframes moneyBurst {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.title {
+    text-align: center;
+    font-size: 3em;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    color: #ffd700;
+}
+
+.game-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* Ruleta */
+.ruleta-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.ruleta-wrapper {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Indicador fijo en la parte superior */
+.indicador-arriba {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 40px solid #ffd700;
+    filter: drop-shadow(0 5px 10px rgba(255, 215, 0, 0.8));
+    z-index: 200;
+}
+
+/* Rueda de la ruleta */
+.ruleta-wheel {
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    position: relative;
+    background: #1a1a1a;
+    border: 20px solid #ffd700;
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.5),
+                inset 0 0 80px rgba(0, 0, 0, 0.9);
+    transition: transform 6s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+.ruleta-wheel.girando {
+    animation: girarRueda 6s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+@keyframes girarRueda {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(2520deg); }
+}
+
+/* SVG de números */
+.ruleta-svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+}
+
+/* Centro de la ruleta */
+.ruleta-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid #ffd700;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    z-index: 100;
+}
+
+.numero-ganador {
+    font-size: 3em;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    color: #ffd700;
+}
+
+/* Bolita */
+.bolita {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle at 35% 35%, #ffffff, #e0e0e0, #999999, #666666);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9),
+                inset -3px -3px 6px rgba(0, 0, 0, 0.6);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 150;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bolita.girando {
+    opacity: 1;
+    animation: bolitaGira 6s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+@keyframes bolitaGira {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg) translateX(200px);
+    }
+    60% {
+        transform: translate(-50%, -50%) rotate(-2160deg) translateX(200px);
+    }
+    80% {
+        transform: translate(-50%, -50%) rotate(-2520deg) translateX(150px);
+    }
+    90% {
+        transform: translate(-50%, -50%) rotate(-2700deg) translateX(120px);
+    }
+    95% {
+        transform: translate(-50%, -50%) rotate(-2790deg) translateX(100px);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(-2880deg) translateX(180px);
+    }
+}
+
+.ruleta-center {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid #ffd700;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    z-index: 10;
+}
+
+.numero-ganador {
+    font-size: 4em;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.indicador {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 30px solid #ffd700;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+    z-index: 20;
+}
+
+.resultado-info {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 1.3em;
+    min-height: 60px;
+    padding: 15px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.ganancia {
+    color: #4caf50;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.perdida {
+    color: #f44336;
+    font-weight: bold;
+}
+
+/* Panel de Apuestas */
+.panel-apuestas {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.panel-apuestas h2 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Apuestas Activas */
+.apuestas-activas {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.apuestas-activas h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+#contadorApuestas {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+.lista-apuestas {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.apuesta-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.apuesta-info {
+    flex: 1;
+}
+
+.apuesta-tipo {
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.apuesta-monto {
+    color: #4caf50;
+    font-size: 0.9em;
+}
+
+.btn-eliminar-apuesta {
+    background: #f44336;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.2s;
+}
+
+.btn-eliminar-apuesta:hover {
+    background: #d32f2f;
+    transform: scale(1.1);
+}
+
+.btn-girar {
+    width: 100%;
+    padding: 20px;
+    font-size: 1.3em;
+    font-weight: bold;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    margin-bottom: 10px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    }
+    50% {
+        box-shadow: 0 6px 30px rgba(76, 175, 80, 0.8);
+    }
+}
+
+.btn-girar:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(76, 175, 80, 0.6);
+}
+
+.btn-girar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    animation: none;
+}
+
+.btn-limpiar {
+    width: 100%;
+    padding: 12px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.btn-limpiar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+#montoInput {
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+}
+
+#montoInput::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffd700;
+    cursor: pointer;
+}
+
+#montoInput::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffd700;
+    cursor: pointer;
+}
+
+.tipo-apuestas {
+    margin: 25px 0;
+}
+
+.tipo-apuestas h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.apuestas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.btn-apuesta {
+    padding: 15px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-apuesta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-apuesta:active {
+    transform: translateY(0);
+}
+
+.btn-apuesta:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-rojo {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+}
+
+.btn-negro {
+    background: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+}
+
+.btn-numero {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+#numeroEspecifico {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    margin-bottom: 10px;
+}
+
+.tabla-numeros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(45px, 1fr));
+    gap: 5px;
+    margin-top: 20px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.numero-btn {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.numero-btn:hover {
+    transform: scale(1.1);
+}
+
+.numero-rojo {
+    background: #c41e3a;
+}
+
+.numero-negro {
+    background: #000;
+}
+
+.numero-verde {
+    background: #0f7e0f;
+}
+
+/* Historial */
+.historial {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.historial h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.historial-numeros {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.historial-numero {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .game-section {
+        grid-template-columns: 1fr;
+    }
+
+    .ruleta {
+        width: 300px;
+        height: 300px;
+    }
+
+    .ruleta-center {
+        width: 120px;
+        height: 120px;
+    }
+
+    .numero-ganador {
+        font-size: 3em;
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2em;
+    }
+
+    .apuestas-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ruleta {
+        width: 250px;
+        height: 250px;
+    }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruleta Casino</title>
+    <link rel="stylesheet" href="casino-main.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Librería de sonido Howler.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+    <!-- Librería de animaciones anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎰 CASINO VIRTUAL 🎰</h1>
+            <div class="nav-links">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="index.html" class="nav-link active">Ruleta</a>
+                <a href="blackjack.html" class="nav-link">Blackjack</a>
+                <a href="coinflip.html" class="nav-link">Coin Flip</a>
+            </div>
+            <div class="user-info">
+                <span class="balance-display">💰 $<span id="globalBalance">1000</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dealer-container" id="dealerContainer"></div>
+    <!-- Overlay de animaciones de monedas -->
+    <div id="coinAnimationContainer"></div>
+
+    <div class="container">
+        <h1 class="title">🎡 Ruleta Europea 🎡</h1>
+        
+        <div class="game-section">
+            <!-- Sección de la Ruleta -->
+            <div class="ruleta-container">
+                <div class="ruleta-wrapper">
+                    <!-- Indicador fijo arriba -->
+                    <div class="indicador-arriba"></div>
+                    
+                    <!-- Rueda que gira -->
+                    <div class="ruleta-wheel" id="ruletaWheel">
+                        <svg viewBox="0 0 400 400" class="ruleta-svg">
+                            <g id="numerosRuletaSVG"></g>
+                        </svg>
+                        <div class="ruleta-center">
+                            <div class="numero-ganador" id="numeroGanador">?</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bolita que gira sobre la rueda -->
+                    <div class="bolita" id="bolita"></div>
+                </div>
+                <div class="resultado-info" id="resultadoInfo"></div>
+            </div>
+
+            <!-- Panel de Apuestas -->
+            <div class="panel-apuestas">
+                <h2>Realizar Apuestas</h2>
+                
+                <div class="form-group">
+                    <label>Monto por apuesta: $<span id="montoDisplay">10</span></label>
+                    <input type="range" id="montoInput" min="1" max="500" value="10" step="1">
+                </div>
+
+                <div class="form-group">
+                    <label>Balance: $<span id="balance">1000</span></label>
+                </div>
+
+                <!-- Apuestas activas -->
+                <div class="apuestas-activas" id="apuestasActivas">
+                    <h3>Apuestas Activas <span id="contadorApuestas">(0)</span></h3>
+                    <div class="lista-apuestas" id="listaApuestas"></div>
+                    <button class="btn-girar" id="btnGirar" onclick="girarRuletaConApuestas()">
+                        🎲 GIRAR RULETA 🎲
+                    </button>
+                    <button class="btn-limpiar" onclick="limpiarApuestas()">🗑️ Limpiar Todo</button>
+                </div>
+
+                <div class="tipo-apuestas">
+                    <h3>Apuestas Simples (Pago 1:1)</h3>
+                    <div class="apuestas-grid">
+                        <button class="btn-apuesta btn-rojo" onclick="agregarApuesta('ROJO')">ROJO</button>
+                        <button class="btn-apuesta btn-negro" onclick="agregarApuesta('NEGRO')">NEGRO</button>
+                        <button class="btn-apuesta" onclick="agregarApuesta('PAR')">PAR</button>
+                        <button class="btn-apuesta" onclick="agregarApuesta('IMPAR')">IMPAR</button>
+                        <button class="btn-apuesta" onclick="agregarApuesta('BAJO')">1-18</button>
+                        <button class="btn-apuesta" onclick="agregarApuesta('ALTO')">19-36</button>
+                    </div>
+                </div>
+
+                <div class="tipo-apuestas">
+                    <h3>Docenas (Pago 2:1)</h3>
+                    <div class="apuestas-grid">
+                        <button class="btn-apuesta" onclick="agregarApuesta('DOCENA1')">1-12</button>
+                        <button class="btn-apuesta" onclick="agregarApuesta('DOCENA2')">13-24</button>
+                        <button class="btn-apuesta" onclick="agregarApuesta('DOCENA3')">25-36</button>
+                    </div>
+                </div>
+
+                <div class="tipo-apuestas">
+                    <h3>Apuesta a Número (Pago 35:1)</h3>
+                    <input type="number" id="numeroEspecifico" min="0" max="36" placeholder="0-36">
+                    <button class="btn-apuesta btn-numero" onclick="agregarApuestaNumero()">+ AGREGAR NÚMERO</button>
+                </div>
+
+                <div class="tabla-numeros" id="tablaNumerosRuleta">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <div class="historial">
+            <h3>Últimos Resultados</h3>
+            <div class="historial-numeros" id="historialNumeros"></div>
+        </div>
+    </div>
+
+    <script src="casino-main.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

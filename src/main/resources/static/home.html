@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Virtual - Home</title>
+    <link rel="stylesheet" href="casino-main.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎰 CASINO VIRTUAL 🎰</h1>
+            <div class="nav-links">
+                <a href="home.html" class="nav-link active">Home</a>
+                <a href="ruleta.html" class="nav-link">Ruleta</a>
+                <a href="blackjack.html" class="nav-link">Blackjack</a>
+                <a href="coinflip.html" class="nav-link">Coin Flip</a>
+            </div>
+            <div class="user-info">
+                <span class="balance-display">💰 $<span id="globalBalance">1000</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dealer-container" id="dealerContainer">
+        <!-- El dealer anime aparecerá aquí -->
+    </div>
+
+    <div class="main-container">
+        <div class="welcome-section">
+            <h1 class="welcome-title">¡Bienvenido al Casino Virtual!</h1>
+            <p class="welcome-subtitle">Elige tu juego favorito y diviértete</p>
+        </div>
+
+        <div class="games-grid">
+            <div class="game-card" onclick="window.location.href='ruleta.html'">
+                <div class="game-icon">🎡</div>
+                <h2>Ruleta Europea</h2>
+                <p>Apuesta a números, colores y más. Probabilidades reales de casino.</p>
+                <button class="play-btn">JUGAR AHORA</button>
+            </div>
+
+            <div class="game-card" onclick="window.location.href='blackjack.html'">
+                <div class="game-icon">🃏</div>
+                <h2>Blackjack</h2>
+                <p>Desafía al dealer. Llega a 21 sin pasarte.</p>
+                <button class="play-btn">JUGAR AHORA</button>
+            </div>
+
+            <div class="game-card" onclick="window.location.href='coinflip.html'">
+                <div class="game-icon">🪙</div>
+                <h2>Coin Flip</h2>
+                <p>Cara o cruz. Simple y emocionante. 50/50 de probabilidad.</p>
+                <button class="play-btn">JUGAR AHORA</button>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h2>Estadísticas de Hoy</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="gamesPlayed">0</div>
+                    <div class="stat-label">Juegos Jugados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalWon">$0</div>
+                    <div class="stat-label">Total Ganado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="biggestWin">$0</div>
+                    <div class="stat-label">Mayor Ganancia</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+    <script src="casino-main.js"></script>
+</body>
+</html>

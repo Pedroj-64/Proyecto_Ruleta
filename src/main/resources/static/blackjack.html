@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack - Casino Virtual</title>
+    <link rel="stylesheet" href="casino-main.css">
+    <style>
+        .blackjack-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .game-area {
+            background: rgba(0, 100, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            min-height: 600px;
+            position: relative;
+            border: 3px solid var(--primary-color);
+        }
+
+        .dealer-section, .player-section {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .dealer-section h2, .player-section h2 {
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            min-height: 150px;
+        }
+
+        .card {
+            width: 100px;
+            height: 140px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            position: relative;
+            animation: dealCard 0.5s ease;
+        }
+
+        @keyframes dealCard {
+            from {
+                transform: translateY(-100px) rotate(-10deg);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        .card.red {
+            color: #dc143c;
+        }
+
+        .card.black {
+            color: #000;
+        }
+
+        .card.hidden {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--primary-color);
+            font-size: 3em;
+        }
+
+        .points {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .bet-controls {
+            background: rgba(0,0,0,0.5);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .bet-controls label {
+            font-size: 1.3em;
+            color: var(--primary-color);
+            margin-right: 15px;
+        }
+
+        .bet-input {
+            padding: 12px 20px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            border: 2px solid var(--primary-color);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            width: 150px;
+        }
+
+        .game-btn {
+            padding: 15px 40px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-deal {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .btn-hit {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+        }
+
+        .btn-stand {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: white;
+        }
+
+        .game-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+
+        .game-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-message {
+            font-size: 2.5em;
+            font-weight: bold;
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            border-radius: 15px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-message.win {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border: 3px solid #4caf50;
+        }
+
+        .result-message.lose {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 3px solid #f44336;
+        }
+
+        .result-message.tie {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+            border: 3px solid #ff9800;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎰 CASINO VIRTUAL 🎰</h1>
+            <div class="nav-links">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="index.html" class="nav-link">Ruleta</a>
+                <a href="blackjack.html" class="nav-link active">Blackjack</a>
+                <a href="coinflip.html" class="nav-link">Coin Flip</a>
+            </div>
+            <div class="user-info">
+                <span class="balance-display">💰 $<span id="globalBalance">1000</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dealer-container" id="dealerContainer"></div>
+
+    <div class="blackjack-container">
+        <div class="game-area">
+            <div class="dealer-section">
+                <h2>🎩 Dealer</h2>
+                <div class="cards-container" id="dealerCards"></div>
+                <div class="points" id="dealerPoints"></div>
+            </div>
+
+            <div class="result-message" id="resultMessage"></div>
+
+            <div class="player-section">
+                <h2>🎮 Jugador</h2>
+                <div class="cards-container" id="playerCards"></div>
+                <div class="points" id="playerPoints"></div>
+            </div>
+
+            <div class="bet-controls" id="betControls">
+                <label>Apuesta:</label>
+                <input type="number" id="betInput" class="bet-input" min="1" max="1000" value="10">
+            </div>
+
+            <div class="controls">
+                <button class="game-btn btn-deal" id="btnDeal" onclick="iniciarJuego()">
+                    🃏 REPARTIR
+                </button>
+                <button class="game-btn btn-hit" id="btnHit" onclick="hit()" disabled>
+                    ➕ PEDIR CARTA
+                </button>
+                <button class="game-btn btn-stand" id="btnStand" onclick="stand()" disabled>
+                    ✋ PLANTARSE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="casino-main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+    <script>
+        const API_URL = 'http://localhost:8080/api/blackjack';
+        const sessionId = 'player_' + Date.now();
+        let currentBet = 0;
+        let gameActive = false;
+
+        function mostrarCartas(cartas, containerId, ocultarSegunda = false) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            cartas.forEach((carta, index) => {
+                const div = document.createElement('div');
+                if (ocultarSegunda && index === 1) {
+                    div.className = 'card hidden';
+                    div.textContent = '🂠';
+                } else {
+                    const esRoja = carta.palo === 'Corazones' || carta.palo === 'Diamantes';
+                    div.className = `card ${esRoja ? 'red' : 'black'}`;
+                    div.textContent = carta.representacion;
+                }
+                container.appendChild(div);
+            });
+        }
+
+        async function iniciarJuego() {
+            const betInput = document.getElementById('betInput');
+            const bet = parseFloat(betInput.value);
+            const balance = getGlobalBalance();
+
+            if (bet > balance) {
+                alert('Balance insuficiente');
+                return;
+            }
+
+            currentBet = bet;
+            updateGlobalBalance(balance - bet);
+            
+            document.getElementById('resultMessage').textContent = '';
+            document.getElementById('resultMessage').className = 'result-message';
+            
+            try {
+                const response = await fetch(`${API_URL}/iniciar`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sessionId, apuesta: bet })
+                });
+
+                const estado = await response.json();
+                actualizarInterfaz(estado);
+                
+                if (!estado.juegoTerminado) {
+                    gameActive = true;
+                    document.getElementById('btnDeal').disabled = true;
+                    document.getElementById('btnHit').disabled = false;
+                    document.getElementById('btnStand').disabled = false;
+                    betInput.disabled = true;
+                }
+            } catch (error) {
+                console.error(error);
+                updateGlobalBalance(balance);
+            }
+        }
+
+        async function hit() {
+            try {
+                const response = await fetch(`${API_URL}/hit`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sessionId, apuesta: currentBet })
+                });
+
+                const estado = await response.json();
+                actualizarInterfaz(estado);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        async function stand() {
+            try {
+                const response = await fetch(`${API_URL}/stand`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sessionId, apuesta: currentBet })
+                });
+
+                const estado = await response.json();
+                actualizarInterfaz(estado);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        function actualizarInterfaz(estado) {
+            mostrarCartas(estado.manoDealer, 'dealerCards', estado.dealerOculto);
+            mostrarCartas(estado.manoJugador, 'playerCards');
+            
+            document.getElementById('playerPoints').textContent = `Puntos: ${estado.puntosJugador}`;
+            
+            if (estado.dealerOculto) {
+                document.getElementById('dealerPoints').textContent = `Puntos: ?`;
+            } else {
+                document.getElementById('dealerPoints').textContent = `Puntos: ${estado.puntosDealer}`;
+            }
+
+            if (estado.juegoTerminado) {
+                const resultMsg = document.getElementById('resultMessage');
+                resultMsg.textContent = `${estado.resultado} - Ganancia: $${estado.ganancia.toFixed(2)}`;
+                
+                if (estado.ganancia > currentBet) {
+                    resultMsg.className = 'result-message win';
+                } else if (estado.ganancia === currentBet) {
+                    resultMsg.className = 'result-message tie';
+                } else {
+                    resultMsg.className = 'result-message lose';
+                }
+
+                updateGlobalBalance(getGlobalBalance() + estado.ganancia);
+                recordGameResult(estado.ganancia > currentBet, estado.ganancia - currentBet);
+                
+                gameActive = false;
+                document.getElementById('btnDeal').disabled = false;
+                document.getElementById('btnHit').disabled = true;
+                document.getElementById('btnStand').disabled = true;
+                document.getElementById('betInput').disabled = false;
+
+                if (window.casinoDealer) {
+                    if (estado.ganancia > currentBet) {
+                        window.casinoDealer.speak('¡Felicidades! 🎉');
+                    } else {
+                        window.casinoDealer.speak('Mejor suerte la próxima 💪');
+                    }
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.casinoDealer) {
+                window.casinoDealer.speak('¡Bienvenido al Blackjack! 🃏');
+            }
+        });
+    </script>
+</body>
+</html>
